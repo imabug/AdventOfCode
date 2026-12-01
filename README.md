@@ -1,3 +1,3 @@
-My attempts at [https://adventofcode.com/](Advent of Code) using [https://php.net/](PHP) and [https://laravel.com](Laravel)/[https://laravel-zero.com/](Laravel Zero).
+My attempts at [Advent of Code](https://adventofcode.com/) using [PHP](https://php.net/) and [Laravel](https://laravel.com)/[Laravel Zero](https://laravel-zero.com).
 
 Each year is in a separate directory and is self-contained.
