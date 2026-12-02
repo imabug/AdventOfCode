@@ -37,6 +37,8 @@ class Day01 extends Command
             $prod *= $k;
         }
         info('Product of top three: ' . $prod);
+
+        // Part 2: Find the three least common IDs
         $prod = 1;
         $bottom_three = collect($id_hist)->sort()->slice(0,3);
         foreach ($bottom_three as $k => $v) {
