@@ -20,7 +20,7 @@ class Day01 extends Command
         // Part 1: Find the three most common IDs
         $f = fopen($this->argument('data'), 'r');
 
-        $id_hist[] = null;
+        $id_hist = array();
 
         while (($l = fgets($f)) !== false) {
             if (isset($id_hist[(int) $l])) {
@@ -38,9 +38,9 @@ class Day01 extends Command
         }
         info('Product of top three: ' . $prod);
         $prod = 1;
-        $bottom_three = collect($id_hist)->sort()->slice(0,4);
+        $bottom_three = collect($id_hist)->sort()->slice(0,3);
         foreach ($bottom_three as $k => $v) {
-            if (!is_null($v)) $prod *= $k;
+            $prod *= $k;
         }
         info('Product of bottom three: ' . $prod);
         return 1;
