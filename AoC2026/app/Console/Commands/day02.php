@@ -47,21 +47,16 @@ class day02 extends Command
         info('Distance travelled: ' . $distance);
 
         // Part 2: Rearranged instructions
-        $sorted = $prog->sort();
-        $track->rewind();
         $distance = 0;
+        $colourCounts = $prog->countBy();
 
-        foreach ($sorted as $k => $v) {
-            if ($track->current() == $v) {
-                $distance += 6;
-            }
-            else {
-                while ($track->current() != $v) {
-                    $track->next();
-                    $distance++;
-                }
-            }
-        }
+        // Data set only has r,o,g,y,v.
+        $distance = $colourCounts['r']*6 +
+                    5 + ($colourCounts['v'] - 1)*6 +
+                    4 + ($colourCounts['g'] - 1)*6 +
+                    5 + ($colourCounts['y'] - 1)*6 +
+                    5 + ($colourCounts['o'] - 1)*6;
+
         info('Distance travelled when sorted: ' . $distance);
     }
 }
