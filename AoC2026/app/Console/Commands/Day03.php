@@ -17,9 +17,15 @@ class Day03 extends Command
      */
     public function handle()
     {
+        $forest = array();
+        $nSquares = 0;
+        $nRow = 0;
+        $nCol = 0;
+        
         // Part 1: Find trees in grid aligned squares
-        $f = file($this->argument('data'), FILE_IGNORE_NEW_LINES);
+        $f = file($this->argument('data'), FILE_IGNORE_NEW_LINES|FILE_IGNORE_NEW_LINES);
         // Convert to a regular 2D array.
+
         foreach ($f as $row) {
             $forest[] = str_split($row, 1);
         }
@@ -46,9 +52,6 @@ class Day03 extends Command
         //            ['.','.','.','.','.'],
         //            ['#','.','#','.','#']];
         
-        // $forest = array();
-        $nSquares = 0;
-
         // Get the size of the forest.  Assume each row is the same length.
         $nRow = count($forest);
         $nCol = count($forest[0]);
@@ -59,9 +62,9 @@ class Day03 extends Command
             for ($j = 0; $j < $nCol; $j++) {
                 if ($forest[$i][$j] == '#') {
                     // Tree here.  Check for trees in the remaining possible corners
-                    $dx = ($nCol-1) - $j;
+                    $end = min(($nRow - 1) - $i, ($nCol-1) - $j);
 
-                    for ($k = 1; $k <= $dx; $k++) {
+                    for ($k = 1; $k <= $end; $k++) {
                         if (($i+$k) < ($nRow)) {
                             if (($forest[$i+$k][$j+$k] == '#') &&
                                 ($forest[$i+$k][$j] == '#') &&
