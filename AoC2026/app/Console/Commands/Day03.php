@@ -62,10 +62,10 @@ class Day03 extends Command
             for ($j = 0; $j < $nCol; $j++) {
                 if ($forest[$i][$j] == '#') {
                     // Tree here.  Check for trees in the remaining possible corners
-                    $end = min(($nRow - 1) - $i, ($nCol-1) - $j);
+                    $end = min($nRow - $i, $nCol - $j);
 
-                    for ($k = 1; $k <= $end; $k++) {
-                        if (($i+$k) < ($nRow)) {
+                    for ($k = 1; $k < $end; $k++) {
+                        if ((($i+$k) < ($nRow)) || (($j+$k) < $nCol)) {
                             if (($forest[$i+$k][$j+$k] == '#') &&
                                 ($forest[$i+$k][$j] == '#') &&
                                 ($forest[$i][$j+$k] == '#')) {
