@@ -50,7 +50,7 @@ class day02 extends Command
         $distance = 0;
         $colourCounts = $prog->countBy();
 
-        // Data set only has r,o,g,y,v.
+        // My data set only has r,o,g,y,v.
         $distance = $colourCounts['r']*6 +
                     5 + ($colourCounts['v'] - 1)*6 +
                     4 + ($colourCounts['g'] - 1)*6 +
