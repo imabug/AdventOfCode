@@ -18,6 +18,61 @@ class Day03 extends Command
     public function handle()
     {
         // Part 1: Find trees in grid aligned squares
-        $f = fopen($this->argument('data'), 'r');
+        $f = file($this->argument('data'), FILE_IGNORE_NEW_LINES);
+        // Convert to a regular 2D array.
+        foreach ($f as $row) {
+            $forest[] = str_split($row, 1);
+        }
+
+        // Test cases
+        // $forest = [['#','.','#','.','#'],
+        //            ['.','.','.','.','.'],
+        //            ['#','.','#','.','#'],
+        //            ['.','.','.','.','.'],
+        //            ['#','.','#','.','#']];
+        // $forest = [['#','#','#','#','#'],
+        //            ['#','#','#','#','#'],
+        //            ['#','#','#','#','#'],
+        //            ['#','#','#','#','#'],
+        //            ['#','#','#','#','#']];
+        // $forest = [['#','.','#','#','#'],
+        //            ['.','#','#','.','#'],
+        //            ['#','#','.','#','#'],
+        //            ['.','#','.','#','.'],
+        //            ['.','#','#','.','#']];
+        // $forest = [['#','.','.','.','#'],
+        //            ['.','.','.','.','.'],
+        //            ['.','.','#','.','#'],
+        //            ['.','.','.','.','.'],
+        //            ['#','.','#','.','#']];
+        
+        // $forest = array();
+        $nSquares = 0;
+
+        // Get the size of the forest.  Assume each row is the same length.
+        $nRow = count($forest);
+        $nCol = count($forest[0]);
+
+        info('Forest dimensions: ' . $nRow . 'x' . $nCol);
+
+        for ($i = 0; $i < $nRow; $i++) {
+            for ($j = 0; $j < $nCol; $j++) {
+                if ($forest[$i][$j] == '#') {
+                    // Tree here.  Check for trees in the remaining possible corners
+                    $dx = ($nCol-1) - $j;
+
+                    for ($k = 1; $k <= $dx; $k++) {
+                        if (($i+$k) < ($nRow)) {
+                            if (($forest[$i+$k][$j+$k] == '#') &&
+                                ($forest[$i+$k][$j] == '#') &&
+                                ($forest[$i][$j+$k] == '#')) {
+                                    $nSquares++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        info('Number of tree squares: ' . $nSquares);
     }
 }
