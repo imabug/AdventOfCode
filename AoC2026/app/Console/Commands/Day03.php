@@ -24,7 +24,7 @@ class Day03 extends Command
         $nCol = 0;
         
         // Part 1: Find trees in grid aligned squares
-        $f = file($this->argument('data'), FILE_IGNORE_NEW_LINES|FILE_IGNORE_NEW_LINES);
+        $f = file($this->argument('data'), FILE_IGNORE_NEW_LINES);
         // Convert to a regular 2D array.
 
         foreach ($f as $row) {
@@ -81,19 +81,19 @@ class Day03 extends Command
         info('Number of tree squares: ' . $nSquares);
 
         // Part 2: Find trees in grid aligned squares allowing for rotation
-        $nSquares = 0;
+        $nRotSquares = 0;
         for ($i = 0; $i < $nRow; $i++) {
             for ($j = 0; $j < $nCol; $j++) {
                 if ($forest[$i][$j] == '#') {
                     // Tree here.
                     $k = 1;
                     while ((($i+$k) < $nRow) && (($j+$k) < $nCol)) {
-                        for ($l = 0; $l < $k; $l++) {
+                        for ($l = 0; $l <= $k; $l++) {
                             if (($forest[$i][$j+$l] == '#') &&
                                 ($forest[$i+$l][$j+$k] == '#') &&
                                 ($forest[$i+$k][$j+$k-$l] == '#') &&
                                 ($forest[$i+$k-$l][$j] == '#')) {
-                                    $nSquares++;
+                                    $nRotSquares++;
                             }
                         }
                         $k++;
@@ -101,6 +101,6 @@ class Day03 extends Command
                 }
             }
         }
-        info('Number of rotated tree squares: ' . $nSquares);
+        info('Number of rotated tree squares: ' . $nSquares+$nRotSquares);
     }
 }
