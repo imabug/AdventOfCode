@@ -31,5 +31,23 @@ class Day01 extends Command
             $calNums->push(join('', [$numbers->first(), $numbers->last()]));
         }
         info('Sum of calibration values: ' . $calNums->sum());
+
+        // Part 2: Include written numbers
+        $calNums = collect();
+
+        $alphaNum = ['one', 'two', 'three', 'four', 'five',
+                     'six', 'seven', 'eight', 'nine', 'zero'];
+        $num = [1,2,3,4,5,6,7,8,9,0];
+        foreach ($calDoc as $l) {
+            $numbers = Str::matchAll('/(\d|one|two|three|four|five|six|seven|eight|nine|zero)/', $l);
+            // Replace any spelled out numbers with numbers
+            $first = str_replace($alphaNum, $num, $numbers->first());
+            $last = str_replace($alphaNum, $num, $numbers->last());
+            // Put the calibration number in the collection
+            $calNums->push(join('', [$first, $last]));
+        }
+
+        // Convert any written numbers into numbers
+        info('Part 2 sum of calibration values: ' . $calNums->sum());
     }
 }
